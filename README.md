@@ -1,82 +1,103 @@
-# Collaborative Visual Whiteboard
+# 🎨 Visual Whiteboard
 
-A production-ready collaborative visual whiteboard platform similar to Excalidraw, Miro, and Figma Whiteboard.
+A real-time collaborative whiteboard application that enables multiple users to draw, chat, and collaborate together. The application uses WebSockets for instant synchronization and Redis for efficient room management, providing a smooth real-time collaboration experience.
 
-## Tech Stack
+## 🚀 Features
+
+- 🖊️ Real-time collaborative drawing
+- 👥 Multi-user collaboration
+- 💬 Live chat system
+- ⚡ Instant synchronization using WebSockets
+- 🏠 Room-based collaboration
+- 📦 Redis-powered room management
+- 🎨 Responsive and clean UI
+- ⚙️ Fast backend with Express.js
+- 🔄 Real-time updates with Socket.IO
+- 🐳 Docker support
+
+## 🛠️ Tech Stack
 
 ### Frontend
-- **React.js (Vite)**
-- **Tailwind CSS** (v3)
-- **Zustand** (Global state management)
-- **Framer Motion** (Smooth hardware-accelerated animations)
-- **React Router** (Routing & room parameters)
-- **React Icons** (UI icons)
-- **HTML5 Canvas** (Custom, highly optimized rendering engine)
+- React.js
+- Vite
+- Tailwind CSS
 
 ### Backend
-- **Node.js & Express.js**
-- **Socket.IO** (Real-time collaborative events)
-- **Redis** (Room presence, message logging, and board elements cache)
-- **UUID & dotenv**
+- Node.js
+- Express.js
+- Socket.IO
 
----
+### Database / Cache
+- Redis
 
-## Key Features
+### Others
+- Docker
+- WebSockets
 
-1. **Custom HTML5 Canvas Engine**:
-   - Toolkits: Selection, Move, Resize, Delete, Text, Line, Arrow, Rectangle, Circle, Pencil, Brush, and Eraser.
-   - Zooming (wheel & controls), panning (space drag & scrollbars), and reset coordinates.
-   - Grid layout background with optional **Snap-to-Grid** positioning.
-   - High-fidelity PDF, SVG, JSON export and import.
-   - Smooth freehand brushes with quadratic Bézier interpolation.
+## 📂 Project Structure
 
-2. **Real-time Synchronization**:
-   - Instant visual drawing, resizing, and element dragging.
-   - Live pointer movements displaying collaborator names and distinct avatar colors.
-   - Presence Pool: Active collaborators listing with typing indicators.
-
-3. **Built-in Sidebar Systems**:
-   - **Collapsible Attachment Manager**: Link bookmarks, text nodes, markdown outlines, images, and files with previews.
-   - **Collaborative Chat System**: Direct socket-integrated room chat with automatic scroll, timestamps, and typing alerts.
-   - **AI Architecture Assistant**: Bounded context suggestions rendering SaaS architecture optimization strategies (e.g., authentication, single responsibility compliance, API gateways).
-
-4. **Reliability & State Recovery**:
-   - Redis hashing stores drawing history, ensuring boards load immediately on browser refreshes.
-   - Auto-reconnect handling with local offline drawing cache.
-   - Autosave intervals updating room keys automatically every 30 seconds.
-
----
-
-## Installation & Running
-
-### Requirements
-- **Node.js** (v18+)
-- **Docker** (For local Redis instance, optional)
-
-### Step 1: Start Redis
-To boot up Redis using Docker Compose:
-```bash
-docker-compose up -d
 ```
-*Note: If Docker/Redis is not running, the backend server will automatically fall back to an in-memory caching system.*
-
-### Step 2: Configure Environment Variables
-Copy `.env.example` to `.env` in the server directory, and set relevant ports:
-```bash
-cp .env.example server/.env
+visual-whiteboard/
+│
+├── client/
+│   ├── src/
+│   ├── package.json
+│   └── vite.config.js
+│
+├── server/
+│   ├── config/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── redis/
+│   ├── routes/
+│   ├── server.js
+│   └── package.json
+│
+├── docker-compose.yml
+├── .env.example
+└── README.md
 ```
 
-### Step 3: Run Backend Server
+## ⚙️ Installation
+
+### Clone Repository
+
 ```bash
-cd server
-npm install
-npm run dev
+git clone https://github.com/Harshita-Sharma-2007/Visual-Whiteboard.git
 ```
 
-### Step 4: Run Frontend Client
+### Install Frontend
+
 ```bash
 cd client
 npm install
 npm run dev
 ```
-Open [http://localhost:5173](http://localhost:5173) in your browser.
+
+### Install Backend
+
+```bash
+cd ../server
+npm install
+npm run dev
+```
+
+### Start Redis (Docker)
+
+```bash
+docker start redis
+```
+
+## 📸 Screenshots
+
+_Add screenshots of the application here._
+
+## 👩‍💻 Author
+
+**Harshita Sharma**
+
+GitHub: https://github.com/Harshita-Sharma-2007
+
+---
+
+⭐ If you like this project, don't forget to star the repository.
